@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-pink: #ff4d88;
+  --color-brand-purple: #c084fc;
+  --color-brand-rose: #fda4af;
+  --font-cursive: "Great Vibes", cursive;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 p-0 overflow-x-hidden font-sans text-white bg-black;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-2xl;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 77, 136, 0.5), 0 0 20px rgba(255, 77, 136, 0.3);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+}
+
+/* Background layers animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; filter: blur(2px); transform: scale(1); }
+  50% { opacity: 1; filter: blur(4px); transform: scale(1.05); }
+}
+
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.shine-text {
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0.8) 20%,
+    rgba(255,255,255,1) 40%,
+    rgba(255,255,255,1) 60%,
+    rgba(255,255,255,0.8) 80%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 3s linear infinite;
+}
