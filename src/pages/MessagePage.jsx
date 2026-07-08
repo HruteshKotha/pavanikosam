@@ -107,7 +107,7 @@ export default function MessagePage() {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="relative min-h-screen flex flex-col items-center justify-start overflow-x-hidden pt-20 pb-20"
+      className="relative min-h-screen flex flex-col items-center justify-start overflow-x-hidden pt-20 pb-40 md:pb-32"
     >
       <BackgroundLayers variant="message" />
       <InteractiveMoon />
@@ -192,7 +192,7 @@ export default function MessagePage() {
           )}
         </AnimatePresence>
 
-        <div ref={bottomRef} className="h-20" />
+        <div ref={bottomRef} className="h-48 md:h-32" />
       </div>
     </motion.div>
   );

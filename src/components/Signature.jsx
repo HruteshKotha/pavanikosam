@@ -13,12 +13,11 @@ export const Signature = () => {
       {/* Handwriting reveal simulation */}
       <motion.div
         initial={{ clipPath: 'inset(0 100% 0 0)' }}
-        whileInView={{ clipPath: 'inset(0 0 0 0)' }}
-        viewport={{ once: true, margin: "-50px" }}
+        animate={{ clipPath: 'inset(0 0 0 0)' }}
         transition={{ duration: 3, ease: "easeInOut" }}
         className="overflow-hidden py-4"
       >
-        <p className="text-4xl md:text-6xl font-cursive text-brand-pink text-glow px-4 leading-relaxed">
+        <p className="text-3xl md:text-5xl lg:text-6xl font-cursive text-brand-pink text-glow px-4 leading-relaxed whitespace-nowrap">
           Made with ❤️ by Hrutesh
         </p>
       </motion.div>
@@ -27,12 +26,11 @@ export const Signature = () => {
 
       <motion.p 
         initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 2, duration: 1.5 }}
-        className="text-sm md:text-base font-sans text-white/60 max-w-lg px-4 leading-relaxed"
+        className="text-sm md:text-base lg:text-lg font-sans text-white/60 max-w-lg px-4 leading-relaxed"
       >
-        Thank you for taking the time to read this. Wishing you a year full of happiness, good health, and beautiful memories. ❤️
+        Thank you for taking the time to read this. <br className="hidden md:block" /> Wishing you a year full of happiness, good health, and beautiful memories. ❤️
       </motion.p>
     </motion.div>
   );
