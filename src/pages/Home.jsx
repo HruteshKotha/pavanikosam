@@ -11,14 +11,14 @@ export default function Home() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 4000); // 2 seconds delay + animation time
+    }, 5000); // Wait for both lines to fade in + reading time
     return () => clearTimeout(timer);
   }, []);
 
   const handleHeartClick = () => {
     setIsTransitioning(true);
     setTimeout(() => {
-      navigate('/message');
+      navigate('/envelope');
     }, 2500); // wait for transition animation
   };
 
@@ -33,23 +33,23 @@ export default function Home() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.5 }}
-            className="absolute inset-0 z-50 bg-black flex flex-col items-center justify-center"
+            className="absolute inset-0 z-[100] bg-black flex flex-col items-center justify-center gap-6 px-4 text-center"
           >
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1 }}
-              className="text-4xl mb-6 text-brand-pink text-glow"
-            >
-              ✨
-            </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1, duration: 1 }}
-              className="font-cursive text-2xl md:text-4xl text-white/90"
+              transition={{ duration: 1 }}
+              className="font-cursive text-3xl md:text-5xl text-brand-pink text-glow"
             >
-              A little surprise made especially for you...
+              Hi Pavani... ❤️
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.5, duration: 1 }}
+              className="font-sans font-light tracking-wide text-lg md:text-2xl text-white/90"
+            >
+              This little surprise was made especially for you...
             </motion.p>
           </motion.div>
         )}

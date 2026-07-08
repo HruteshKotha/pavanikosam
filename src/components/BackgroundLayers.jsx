@@ -49,7 +49,12 @@ export const FloatingElements = ({ count, type }) => {
             left: `${el.x}%`,
           }}
         >
-          {type === 'heart' ? '❤️' : type === 'star' ? '✨' : type === 'petal' ? '🌸' : '🦋'}
+          {type === 'heart' ? '❤️' 
+            : type === 'star' ? '✨' 
+            : type === 'petal' ? '🌸' 
+            : type === 'cherry-blossom' ? '💮'
+            : type === 'firefly' ? '✨' // using ✨ with intense glow in CSS or just a yellow circle
+            : '🦋'}
         </motion.div>
       ))}
     </div>
@@ -79,12 +84,16 @@ export const BackgroundLayers = ({ variant = 'home' }) => {
 
       {/* Shared Elements */}
       <FloatingElements count={30} type="star" />
-      <FloatingElements count={15} type="heart" />
+      <FloatingElements count={10} type="heart" />
+      <FloatingElements count={15} type="firefly" />
       <FloatingElements count={5} type="butterfly" />
       
       {/* Specific Elements for Message Page */}
       {variant === 'message' && (
-        <FloatingElements count={20} type="petal" />
+        <>
+          <FloatingElements count={20} type="petal" />
+          <FloatingElements count={15} type="cherry-blossom" />
+        </>
       )}
     </div>
   );

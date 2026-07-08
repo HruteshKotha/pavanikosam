@@ -3,6 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { BackgroundLayers } from '../components/BackgroundLayers';
 import { MusicPlayer } from '../components/MusicPlayer';
+import { InteractiveMoon } from '../components/InteractiveMoon';
+import { FloatingQuotes } from '../components/FloatingQuotes';
+import { BirthdayCake } from '../components/BirthdayCake';
+import { Signature } from '../components/Signature';
+import { SecretPopup } from '../components/SecretPopup';
 
 const paragraphs = [
   "🎂✨ Happy Birthday to Someone Who Will Always Be Special to Me ❤️",
@@ -54,22 +59,27 @@ const TypewriterParagraph = ({ text, onComplete }) => {
 
 export default function MessagePage() {
   const [currentParagraphIndex, setCurrentParagraphIndex] = useState(0);
+  const [messageFinished, setMessageFinished] = useState(false);
   const [showFinale, setShowFinale] = useState(false);
   const bottomRef = useRef(null);
 
   useEffect(() => {
     // Auto-scroll to bottom as new text appears
-    if (bottomRef.current) {
-      bottomRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (bottomRef.current && !messageFinished) {
+      bottomRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
-  }, [currentParagraphIndex, showFinale]);
+  }, [currentParagraphIndex, messageFinished]);
 
   const handleParagraphComplete = () => {
     if (currentParagraphIndex < paragraphs.length - 1) {
       setCurrentParagraphIndex(prev => prev + 1);
     } else {
-      setTimeout(() => setShowFinale(true), 2000);
+      setTimeout(() => setMessageFinished(true), 2000);
     }
+  };
+
+  const handleBlowCandles = () => {
+    setShowFinale(true);
   };
 
   useEffect(() => {
@@ -91,15 +101,17 @@ export default function MessagePage() {
     }
   }, [showFinale]);
 
-  const progress = showFinale ? 100 : ((currentParagraphIndex) / paragraphs.length) * 100;
+  const progress = showFinale || messageFinished ? 100 : ((currentParagraphIndex) / paragraphs.length) * 100;
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="relative min-h-screen flex flex-col items-center justify-start overflow-x-hidden pt-20 pb-40"
+      className="relative min-h-screen flex flex-col items-center justify-start overflow-x-hidden pt-20 pb-20"
     >
       <BackgroundLayers variant="message" />
+      <InteractiveMoon />
+      <FloatingQuotes />
       <MusicPlayer />
 
       {/* Progress Bar */}
@@ -138,12 +150,15 @@ export default function MessagePage() {
           initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
           animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
           transition={{ duration: 1.5, delay: 0.5 }}
-          className="w-full"
+          className="w-full relative"
         >
-          <div className="glass-card p-6 md:p-12 flex flex-col gap-8 shadow-[0_0_50px_rgba(255,77,136,0.2)] mb-12">
+          {/* Golden glow behind card */}
+          <div className="absolute -inset-1 bg-gradient-to-r from-yellow-500/20 via-brand-pink/20 to-purple-500/20 rounded-2xl blur-xl animate-pulse-glow pointer-events-none" />
+          
+          <div className="relative glass-card p-6 md:p-12 flex flex-col gap-8 shadow-[0_0_50px_rgba(255,77,136,0.2)] border-amber-300/30 mb-12">
             {paragraphs.slice(0, currentParagraphIndex + 1).map((p, index) => (
               <div key={index}>
-                {index === currentParagraphIndex && !showFinale ? (
+                {index === currentParagraphIndex && !messageFinished ? (
                   <TypewriterParagraph text={p} onComplete={handleParagraphComplete} />
                 ) : (
                   <p className="text-lg md:text-xl leading-relaxed text-white/90 whitespace-pre-wrap font-sans opacity-80">
@@ -155,25 +170,29 @@ export default function MessagePage() {
           </div>
         </motion.div>
 
-        {/* Finale Signature */}
+        {/* Cake and Finale Trigger */}
+        <AnimatePresence>
+          {messageFinished && !showFinale && (
+            <BirthdayCake onBlowCandles={handleBlowCandles} />
+          )}
+        </AnimatePresence>
+
+        {/* Memories & Signature */}
         <AnimatePresence>
           {showFinale && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.5, delay: 1 }}
-              className="text-center mt-4 w-full flex flex-col items-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.5, delay: 2 }}
+              className="w-full flex flex-col items-center"
             >
-              <div className="w-full max-w-md h-px bg-white/20 mb-6" />
-              <p className="text-3xl md:text-5xl font-cursive text-brand-pink text-glow mb-6">
-                Made with ❤️ by Hrutesh
-              </p>
-              <div className="w-full max-w-md h-px bg-white/20" />
+              <Signature />
+              <SecretPopup />
             </motion.div>
           )}
         </AnimatePresence>
 
-        <div ref={bottomRef} className="h-10" />
+        <div ref={bottomRef} className="h-20" />
       </div>
     </motion.div>
   );
